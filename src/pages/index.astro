@@ -1,17 +1,213 @@
 ---
-
+import '../styles/global.css';
+import katex from 'katex';
+import Card from '../components/Card.astro';
+const formulaDerivada = katex.renderToString("f'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}", {
+  throwOnError: false,
+  displayMode: true
+});
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<html lang="es" class="bg-gray-950 text-white">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Nexo | Base de Conocimiento UTN</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+  </head>
+  <body class="font-sans antialiased min-h-screen flex flex-col selection:bg-blue-500/30">
+    
+    <nav class="border-b border-gray-800 bg-gray-950/80 backdrop-blur-md sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-blue-500/20">
+            N
+          </div>
+          <span class="font-bold text-lg tracking-wide text-gray-100">Nexo<span class="text-blue-500">.</span></span>
+        </div>
+        
+        <div class="relative hidden md:block w-72">
+  <svg class="absolute left-3 top-2.5 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+  
+  <input type="text" id="buscador" placeholder="Buscar en la base..." class="w-full bg-gray-900 border border-gray-800 pl-10 pr-4 py-1.5 rounded-lg text-sm text-gray-300 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all placeholder-gray-500">
+  <kbd class="absolute right-3 top-2 text-xs bg-gray-800 px-1.5 py-0.5 rounded border border-gray-700 text-gray-500 font-mono">Ctrl K</kbd>
+
+  <ul id="resultados-busqueda" class="absolute top-full left-0 w-full bg-gray-900 border border-gray-800 mt-2 rounded-lg shadow-xl overflow-hidden hidden z-50 max-h-60 overflow-y-auto">
+    </ul>
+</div>
+
+        <a href="https://github.com/tu-usuario" target="_blank" title="Mi Perfil de GitHub" class="w-8 h-8 rounded-full bg-gray-800 border border-gray-600 flex items-center justify-center hover:ring-2 hover:ring-blue-500 hover:bg-gray-700 transition-all text-gray-400 hover:text-white">
+  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
+</a>
+      </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl mx-auto px-6 py-10 w-full">
+      
+      <header class="mb-8">
+        <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-2">Panel de Estudio</h1>
+        <p class="text-gray-400">Tus resúmenes, fórmulas y correlativas estructuradas.</p>
+      </header>
+
+      <div class="flex gap-3 mb-10 overflow-x-auto pb-2 scrollbar-hide" id="filtros">
+  <button data-filter="all" class="btn-filtro px-4 py-1.5 rounded-full bg-blue-600/10 text-blue-400 border border-blue-500/30 text-sm font-medium whitespace-nowrap">📚 Todas</button>
+  <button data-filter="1er-ano" class="btn-filtro px-4 py-1.5 rounded-full bg-gray-900 text-gray-400 border border-gray-800 hover:bg-gray-700 hover:text-gray-200 text-sm font-medium whitespace-nowrap transition-colors">1er Año</button>
+  <button data-filter="2do-ano" class="btn-filtro px-4 py-1.5 rounded-full bg-gray-900 text-gray-400 border border-gray-800 hover:bg-gray-700 hover:text-gray-200 text-sm font-medium whitespace-nowrap transition-colors">2do Año</button>
+  <button data-filter="matematicas" class="btn-filtro px-4 py-1.5 rounded-full bg-gray-900 text-gray-400 border border-gray-800 hover:bg-gray-700 hover:text-gray-200 text-sm font-medium whitespace-nowrap transition-colors">Matemáticas</button>
+  <button data-filter="ciencias" class="btn-filtro px-4 py-1.5 rounded-full bg-gray-900 text-gray-400 border border-gray-800 hover:bg-gray-700 hover:text-gray-200 text-sm font-medium whitespace-nowrap transition-colors">Ciencias Básicas</button>
+</div>
+      <section>
+        <h2 class="text-lg font-semibold text-gray-200 mb-4 flex items-center gap-2">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+          </span>
+          Preparando Finales
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 auto-rows-[200px]">
+          
+          <Card 
+            titulo="Análisis Matemático 1" 
+            descripcion="Tabla de derivadas, métodos de integración y estudio de funciones."
+            colSpan="md:col-span-2 lg:col-span-2"
+            rowSpan="row-span-2"
+            enlace="/analisis-matematico"
+            tags="1er-ano matematicas"
+          >
+            <div class="mt-4 p-4 bg-gray-950 rounded-lg border border-gray-800 flex items-center justify-center flex-grow shadow-inner text-gray-300">
+  <div set:html={formulaDerivada}></div>
+</div>
+          </Card>
+
+          <Card 
+            titulo="Física 1" 
+            descripcion="Cinemática, estática, dinámica y leyes de conservación de energía."
+            rowSpan="row-span-2"
+            enlace="/materias/fisica"
+          />
+
+          <Card 
+            titulo="Lógica y Estructuras" 
+            descripcion="Tablas de verdad, inferencia lógica y teoría de conjuntos."
+            enlace="/materias/logica"
+          />
+
+          <Card 
+            titulo="Álgebra y Geometría" 
+            descripcion="Matrices, determinantes y ecuaciones de las cónicas."
+            enlace="/materias/algebra"
+          />
+
+          <Card 
+            titulo="Inglés 1" 
+            descripcion="Tiempos verbales, vocabulario técnico y comprensión de textos."
+            colSpan="md:col-span-2"
+            enlace="/materias/ingles"
+          />
+
+        </div>
+      </section>
+
+    </main>
+
+  </body>
+  <script>
+  // 1. Seleccionamos todos los botones y todas las tarjetas
+  const botones = document.querySelectorAll('.btn-filtro');
+  const tarjetas = document.querySelectorAll('.materia-card');
+
+  // 2. Le agregamos un evento de 'click' a cada botón
+  botones.forEach(boton => {
+    boton.addEventListener('click', () => {
+      // Obtenemos qué filtro quiere ver el usuario
+      const filtroSeleccionado = boton.getAttribute('data-filter');
+
+      // 3. Estilos visuales: Apagamos todos los botones y encendemos el clickeado
+      botones.forEach(b => {
+        b.classList.remove('bg-blue-600/10', 'text-blue-400', 'border-blue-500/30');
+        b.classList.add('bg-gray-900', 'text-gray-400', 'border-gray-800');
+      });
+      boton.classList.remove('bg-gray-900', 'text-gray-400', 'border-gray-800');
+      boton.classList.add('bg-blue-600/10', 'text-blue-400', 'border-blue-500/30');
+
+      // 4. Lógica de filtrado: Mostramos u ocultamos las tarjetas
+      tarjetas.forEach(tarjeta => {
+        const tagsDeTarjeta = tarjeta.getAttribute('data-tags') || "";
+        
+        if (filtroSeleccionado === 'all' || tagsDeTarjeta.includes(filtroSeleccionado)) {
+          // Si coincide, quitamos la clase 'hidden' de Tailwind
+          tarjeta.classList.remove('hidden');
+        } else {
+          // Si no coincide, la ocultamos
+          tarjeta.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>
+<script>
+  const inputBuscador = document.getElementById('buscador');
+  const cajaResultados = document.getElementById('resultados-busqueda');
+  let baseDeDatos = [];
+
+  // 1. Descargamos el JSON de forma asíncrona ni bien carga la página
+  async function cargarIndice() {
+    try {
+      const respuesta = await fetch('/api/search.json');
+      baseDeDatos = await respuesta.json();
+    } catch (error) {
+      console.error("Error al cargar la base de búsqueda", error);
+    }
+  }
+  cargarIndice();
+
+  // 2. Escuchamos cada vez que el usuario presiona una tecla
+  inputBuscador.addEventListener('input', (evento) => {
+    // @ts-ignore
+    const textoEscrito = evento.target.value.toLowerCase();
+
+    // Si borra todo, ocultamos la caja y cortamos ahí
+    if (textoEscrito.trim() === '') {
+      cajaResultados.classList.add('hidden');
+      return;
+    }
+
+    // 3. Filtramos nuestra base de datos en memoria (Compara título o descripción)
+    const coincidencias = baseDeDatos.filter(apunte => 
+      apunte.titulo.toLowerCase().includes(textoEscrito) || 
+      apunte.descripcion.toLowerCase().includes(textoEscrito)
+    );
+
+    // 4. Dibujamos los resultados en la caja
+    cajaResultados.innerHTML = ''; // Limpiamos la búsqueda anterior
+    
+    if (coincidencias.length > 0) {
+      coincidencias.forEach(item => {
+        cajaResultados.innerHTML += `
+          <li>
+            <a href="${item.url}" class="block px-4 py-3 hover:bg-gray-800 border-b border-gray-800/50 transition-colors">
+              <div class="text-sm font-bold text-gray-200">${item.titulo}</div>
+              <div class="text-xs text-gray-500 line-clamp-1 truncate mt-0.5">${item.descripcion}</div>
+            </a>
+          </li>
+        `;
+      });
+    } else {
+      // Si busca algo que no existe ("física cuántica")
+      cajaResultados.innerHTML = `<li class="px-4 py-3 text-sm text-gray-500 italic text-center">No hay apuntes con ese término.</li>`;
+    }
+
+    // Finalmente, mostramos la caja
+    cajaResultados.classList.remove('hidden');
+  });
+
+  // 5. Truco de UX: Ocultar la caja si hace clic en cualquier otra parte de la pantalla
+  document.addEventListener('click', (evento) => {
+    // @ts-ignore
+    if (!inputBuscador.contains(evento.target) && !cajaResultados.contains(evento.target)) {
+      cajaResultados.classList.add('hidden');
+    }
+  });
+</script>
 </html>

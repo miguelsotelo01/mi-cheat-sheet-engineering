@@ -1,0 +1,64 @@
+---
+// src/layouts/LayoutApunte.astro
+import '../styles/global.css';
+
+// Astro extrae las variables (frontmatter) que pongamos en los archivos .mdx
+const { frontmatter } = Astro.props;
+---
+
+<html lang="es" class="bg-gray-950 text-white">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{frontmatter.title} | Nexo</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+  </head>
+  <body class="font-sans antialiased min-h-screen flex flex-col selection:bg-blue-500/30">
+    
+    <nav class="border-b border-gray-800 bg-gray-950/80 backdrop-blur-md sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
+  <div class="flex items-center gap-6">
+    <a href="/" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+      <div class="w-6 h-6 rounded bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-white text-xs">N</div>
+      <span class="font-bold text-md text-gray-100 hidden md:block">Nexo</span>
+    </a>
+    
+    <a href={frontmatter.rutaVolver} class="text-sm text-gray-400 hover:text-white transition-colors flex items-center gap-2 border-l border-gray-800 pl-6">
+      &larr; Volver al Índice
+    </a>
+  </div>
+
+  <div class="text-xs font-semibold text-blue-400 bg-blue-900/20 px-3 py-1.5 rounded-md border border-blue-800/50">
+    {frontmatter.materia}
+  </div>
+</div>
+    </nav>
+
+    <div class="flex-grow max-w-7xl mx-auto w-full flex">
+      
+      <aside class="w-64 border-r border-gray-800 p-6 hidden md:block shrink-0 sticky top-14 h-[calc(100vh-3.5rem)] overflow-y-auto">
+        <h3 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-4">Temario</h3>
+        <ul class="space-y-3">
+          <li><a href="#" class="text-blue-400 text-sm font-medium">1. Límites y Continuidad</a></li>
+          <li><a href="#" class="text-gray-400 hover:text-gray-200 text-sm transition-colors">2. Reglas de Derivación</a></li>
+          <li><a href="#" class="text-gray-400 hover:text-gray-200 text-sm transition-colors">3. Integrales Indefinidas</a></li>
+          <li><a href="#" class="text-gray-400 hover:text-gray-200 text-sm transition-colors">4. Teorema Fundamental</a></li>
+        </ul>
+      </aside>
+
+      <main class="flex-1 p-6 lg:px-12 lg:py-10 max-w-4xl">
+        
+        <header class="mb-10 border-b border-gray-800 pb-8">
+          <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-3 text-gray-100">{frontmatter.title}</h1>
+          <p class="text-lg text-gray-400">{frontmatter.description}</p>
+        </header>
+
+        <article class="prose prose-invert prose-blue max-w-none prose-headings:font-bold prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-h2:border-b prose-h2:border-gray-800 prose-h2:pb-2 prose-p:text-gray-300 prose-p:leading-relaxed prose-li:text-gray-300">
+          <slot />
+        </article>
+
+      </main>
+
+    </div>
+  </body>
+</html>

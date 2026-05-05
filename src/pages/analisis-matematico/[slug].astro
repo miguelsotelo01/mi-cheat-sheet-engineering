@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content'; 
+// La ruta cambió porque ahora estamos en pages/analisis-matematico/
+import LayoutApunte from '../../layouts/LayoutApunte.astro';
+
+export async function getStaticPaths() {
+  const apuntes = await getCollection('analisis-matematico');
+  return apuntes.map((entry: CollectionEntry<'analisis-matematico'>) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'analisis-matematico'>;
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+
+const dataParaLayout = {
+  ...entry.data,
+  materia: "Análisis Matemático 1",
+  rutaVolver: "/analisis-matematico"
+};
+---
+
+<LayoutApunte frontmatter={dataParaLayout}>
+  <Content />
+</LayoutApunte>
